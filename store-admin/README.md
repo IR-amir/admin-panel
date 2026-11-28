@@ -1,32 +1,25 @@
-# React + TypeScript + Vite
+# Store Admin
 
-This template provides a minimal setup to get React working in Vite with HMR and some Oxlint rules.
+Simple admin panel for a shop. Built with React + TS + Redux.
 
-Currently, two official plugins are available:
+Demo: your-vercel-link.vercel.app
+Login: admin / 1234
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Oxc](https://oxc.rs)
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/)
+## Features
+- login with redux
+- dashboard with chart
+- products with search and filter
+- orders with detail modal and csv export
+- users list
+- dark mode with css root
+- responsive layout
 
-## React Compiler
+## Run
+npm install
+npm run dev
 
-The React Compiler is not enabled on this template because of its impact on dev & build performances. To add it, see [this documentation](https://react.dev/learn/react-compiler/installation).
+## Build
+npm run build
 
-## Expanding the Oxlint configuration
-
-If you are developing a production application, we recommend enabling type-aware lint rules by installing `tsrs` and editing `.oxlintrc.json`:
-
-```json
-{
-  "$schema": "./node_modules/oxlint/configuration_schema.json",
-  "plugins": ["react", "typescript", "oxc"],
-  "options": {
-    "typeAware": true
-  },
-  "rules": {
-    "react/rules-of-hooks": "error",
-    "react/only-export-components": ["warn", { "allowConstantExport": true }]
-  }
-}
-```
-
-See the [Oxlint rules documentation](https://oxc.rs/docs/guide/usage/linter/rules) for the full list of rules and categories.
+## Tech
+react, typescript, react-router, redux-toolkit, recharts, tailwind v4
