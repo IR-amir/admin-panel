@@ -13,6 +13,7 @@ export default function Sidebar({ open, close, exit }: Props) {
         { id: 1, name: 'داشبورد', link: '/dashboard' },
         { id: 2, name: 'محصول‌ها', link: '/products' },
         { id: 3, name: 'سفارش‌ها', link: '/orders' },
+        { id: 4, name: 'کاربرها', link: '/users' },
     ];
 
     return (
