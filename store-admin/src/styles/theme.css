@@ -1,0 +1,153 @@
+@import "tailwindcss";
+
+:root {
+  --bg: #eef2f7;
+  --box: #ffffff;
+  --text: #0f172a;
+  --text2: #64748b;
+  --line: #e2e8f0;
+  --blue: #4f46e5;
+  --blue2: #4338ca;
+  --green: #16a34a;
+  --red: #ef4444;
+  --orange: #f59e0b;
+}
+
+[data-theme='dark'] {
+  --bg: #0b1220;
+  --box: #131f38;
+  --text: #f1f5f9;
+  --text2: #94a3b8;
+  --line: #243152;
+  --blue: #6366f1;
+  --blue2: #818cf8;
+}
+
+@font-face {
+  font-family: 'Vazirmatn';
+  src: url('../font/Vazirmatn[wght].woff2') format('woff2-variations');
+  font-weight: 100 900;
+  /* محدوده وزن‌های موجود در فایل متغیر */
+  font-display: swap;
+}
+
+body {
+  background: var(--bg);
+  color: var(--text);
+  font-family: Vazirmatn, sans-serif;
+  direction: rtl;
+  margin: 0;
+  transition: background .25s, color .25s;
+}
+
+.box {
+  background: var(--box);
+  border: 1px solid var(--line);
+  border-radius: 18px;
+  box-shadow: 0 8px 24px rgba(15, 23, 42, .06);
+  padding: 22px;
+  transition: transform .2s, box-shadow .2s;
+}
+
+.btn {
+  background: linear-gradient(135deg, #4f46e5, #7c3aed);
+  color: #fff;
+  border: none;
+  border-radius: 12px;
+  padding: 11px 16px;
+  width: 100%;
+  font-weight: 700;
+  cursor: pointer;
+  transition: .2s;
+}
+
+.btn:hover {
+  opacity: .92;
+  transform: translateY(-1px);
+  box-shadow: 0 8px 20px rgba(79, 70, 229, .35);
+}
+
+.btn:active {
+  transform: scale(.98);
+}
+
+.input {
+  background: var(--box);
+  border: 1.5px solid var(--line);
+  color: var(--text);
+  border-radius: 12px;
+  padding: 11px 14px;
+  width: 100%;
+  transition: .2s;
+}
+
+.input:focus {
+  border-color: var(--blue);
+  outline: none;
+  box-shadow: 0 0 0 3px rgba(79, 70, 229, .15);
+}
+
+table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 14px;
+}
+
+th {
+  color: var(--text2);
+  font-weight: 400;
+  text-align: right;
+  padding: 10px;
+}
+
+td {
+  padding: 12px 10px;
+  border-top: 1px solid var(--line);
+}
+
+@keyframes up {
+  from {
+    opacity: 0;
+    transform: translateY(14px);
+  }
+
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+.fade {
+  animation: up .5s ease both;
+}
+
+.d1 {
+  animation-delay: .08s;
+}
+
+.d2 {
+  animation-delay: .16s;
+}
+
+.d3 {
+  animation-delay: .24s;
+}
+
+.d4 {
+  animation-delay: .32s;
+}
+
+.card-h:hover {
+  transform: translateY(-3px);
+  box-shadow: 0 12px 30px rgba(15, 23, 42, .1);
+}
+
+::-webkit-scrollbar {
+  width: 8px;
+  height: 8px;
+}
+
+::-webkit-scrollbar-thumb {
+  background: var(--line);
+  border-radius: 99px;
+}
