@@ -20,7 +20,7 @@ export default function Sidebar({ open, close, exit }: Props) {
         <>
             {open && <div onClick={close} className="fixed inset-0 bg-black/30 z-10 md:hidden" />}
             <div
-                className={`fixed md:static z-20 top-0 bottom-0 w-[230px] p-5 border-l transition-all duration-200 bg-[(--box)] border-[(--line)] ${open ? 'translate-x-0' : 'translate-x-full md:translate-x-0'}`}
+                className={`fixed md:static z-20 top-0 bottom-0 w-[230px] p-5 border-l transition-all duration-200 bg-(--box) border border-(--box) ${open ? 'translate-x-0' : 'translate-x-full md:translate-x-0'}`}
             >
                 <h3 className="font-bold mb-6">پنل فروشگاه</h3>
                 {menu.map((item) => (
