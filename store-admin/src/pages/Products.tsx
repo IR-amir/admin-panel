@@ -1,12 +1,12 @@
 import { useState } from 'react';
-import { useSelector, useDispatch } from 'react-redux';
-import type { RootState } from '../app/store';
-import { del, change, add } from '../app/itemsSlice';
+import { useItems, useUpdateItem, useAddItem, useDeleteItem } from '../hooks/useItems';
 import Layout from '../components/Layout';
 
 export default function Products() {
-  const list = useSelector((state: RootState) => state.items.list);
-  const dispatch = useDispatch();
+  const { data: list = [], isLoading } = useItems();
+  const updateItem = useUpdateItem();
+  const addItem = useAddItem();
+  const deleteItem = useDeleteItem();
 
   const [find, setFind] = useState('');
   const [group, setGroup] = useState('همه');
@@ -29,12 +29,12 @@ export default function Products() {
   const rows = show.slice((safe - 1) * per, safe * per);
 
   function remove(id: number) {
-    if (confirm('حذف شود؟')) dispatch(del(id));
+    if (confirm('حذف شود؟')) deleteItem.mutate(id);
   }
 
   function save() {
     if (!name) return;
-    dispatch(add({ id: Date.now(), name, group: 'جانبی', price: price || '۰', count: 1, on: true }));
+    addItem.mutate({ name, group: 'جانبی', price: price || '۰', count: 1, on: true });
     setName(''); setPrice(''); setOpen(false); setPage(1);
   }
 
@@ -69,39 +69,55 @@ export default function Products() {
       </div>
 
       <div className="box fade d2">
-        <div className="overflow-x-auto">
-          <table>
-            <thead><tr><th>نام</th><th>گروه</th><th>قیمت</th><th>موجودی</th><th>وضعیت</th><th></th></tr></thead>
-            <tbody>
-              {rows.map((x) => (
-                <tr key={x.id} className="hover:bg-(--bg) transition">
-                  <td className="font-bold">{x.name}</td>
-                  <td className="text-(--text2)">{x.group}</td>
-                  <td>{x.price}</td>
-                  <td>{x.count}</td>
-                  <td>
-                    <button
-                      onClick={() => dispatch(change(x.id))}
-                      className="text-xs px-2.5 py-1 rounded-full border"
-                      style={{
-                        color: x.on ? 'var(--green)' : 'var(--red)',
-                        borderColor: 'var(--line)',
-                        background: 'var(--bg)'
-                      }}
-                    >
-                      {x.on ? 'موجود' : 'ناموجود'}
-                    </button>
-                  </td>
-                  <td>
-                    <button onClick={() => remove(x.id)} className="text-sm text-(--red)">حذف</button>
-                  </td>
-                </tr>
-              ))}
-            </tbody>
-          </table>
-          {rows.length === 0 && <p className="text-center py-8 text-(--text2)">چیزی پیدا نشد</p>}
-        </div>
-
+        {isLoading ? (
+          <p className="text-center py-8 text-(--text2)">در حال بارگذاری...</p>
+        ) : (
+          <div className="overflow-x-auto">
+            <table>
+              <thead><tr><th>نام</th><th>گروه</th><th>قیمت</th><th>موجودی</th><th>وضعیت</th><th></th></tr></thead>
+              <tbody>
+                {rows.map((x) => (
+                  <tr key={x.id} className="hover:bg-(--bg) transition">
+                    <td className="font-bold">{x.name}</td>
+                    <td className="text-(--text2)">{x.group}</td>
+                    <td>
+                      <input
+                        className="input"
+                        style={{ padding: '5px 8px', fontSize: 13, width: 130, textAlign: 'center' }}
+                        value={x.price}
+                        onChange={(e) => updateItem.mutate({ id: x.id, patch: { price: e.target.value } })}
+                      />
+                    </td>
+                    <td>
+                      <input
+                        className="input"
+                        type="number"
+                        style={{ padding: '5px 8px', fontSize: 13, width: 80, textAlign: 'center' }}
+                        value={x.count}
+                        onChange={(e) => {
+                          const c = Number(e.target.value) || 0;
+                          updateItem.mutate({ id: x.id, patch: { count: c, on: c > 0 } });
+                        }}
+                      />
+                    </td>
+                    <td>
+                      <span
+                        className="text-xs px-2.5 py-1 rounded-full border"
+                        style={{ color: x.on ? 'var(--green)' : 'var(--red)', borderColor: 'var(--line)', background: 'var(--bg)' }}
+                      >
+                        {x.on ? 'موجود' : 'ناموجود'}
+                      </span>
+                    </td>
+                    <td>
+                      <button onClick={() => remove(x.id)} className="text-sm text-(--red)">حذف</button>
+                    </td>
+                  </tr>
+                ))}
+              </tbody>
+            </table>
+            {rows.length === 0 && <p className="text-center py-8 text-(--text2)">چیزی پیدا نشد</p>}
+          </div>
+        )}
         <div className="flex items-center justify-between mt-4 pt-4 border-t border-(--line)">
           <span className="text-sm text-(--text2)">صفحه {safe} از {last}</span>
           <div className="flex gap-2">
